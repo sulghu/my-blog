@@ -1,0 +1,51 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Build output
+dist/
+build/
+target/
+*.class
+*.jar
+*.war
+
+# Environment & sensitive config
+.env
+.env.*
+!.env.example
+application-dev.yml
+application-prod.yml
+
+# Logs
+logs/
+*.log
+*.gz
+server.log
+app-vite.log
+
+# Upload files
+server/uploads/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# WorkBuddy tool config
+.workbuddy/
+
+# Misc
+compile-output.txt
+start.bat
+tempfile_*.bat
+replay_*.log

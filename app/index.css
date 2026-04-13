@@ -1,0 +1,358 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ═══════════════════════════════════════════
+   GLASSMORPHISM DESIGN SYSTEM
+   ═══════════════════════════════════════════ */
+
+@layer base {
+  :root {
+    /* ── Core palette ── */
+    --background: 220 20% 97%;
+    --foreground: 228 25% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 228 25% 12%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 228 25% 12%;
+    --primary: 221 83% 53%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 220 14% 96%;
+    --secondary-foreground: 228 25% 12%;
+    --muted: 220 14% 96%;
+    --muted-foreground: 220 9% 46%;
+    --accent: 220 14% 96%;
+    --accent-foreground: 228 25% 12%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: 221 83% 53%;
+    --radius: 0.75rem;
+
+    /* ── Glassmorphism tokens (light) ── */
+    --glass-bg: 0 0% 100% / 0.78;
+    --glass-border: 220 13% 91% / 0.6;
+    --glass-shadow: 0 8px 32px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+    --glass-shadow-hover: 0 12px 40px rgba(15, 23, 42, 0.10), 0 4px 12px rgba(15, 23, 42, 0.06);
+    --glass-blur: 12px;
+    --glass-saturate: 1.4;
+
+    /* ── Background mesh gradient (light) ── */
+    --bg-mesh-1: 210 100% 97%;
+    --bg-mesh-2: 250 100% 97%;
+    --bg-mesh-3: 340 100% 97%;
+
+    /* ── Sidebar ── */
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 228 25% 12%;
+    --sidebar-primary: 221 83% 53%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 220 14% 96%;
+    --sidebar-accent-foreground: 228 25% 12%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 221 83% 53%;
+  }
+
+  .dark {
+    --background: 224 24% 6%;
+    --foreground: 210 20% 96%;
+    --card: 224 24% 8%;
+    --card-foreground: 210 20% 96%;
+    --popover: 224 24% 8%;
+    --popover-foreground: 210 20% 96%;
+    --primary: 217 91% 60%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 215 20% 14%;
+    --secondary-foreground: 210 20% 96%;
+    --muted: 215 20% 14%;
+    --muted-foreground: 217 10% 64%;
+    --accent: 215 20% 14%;
+    --accent-foreground: 210 20% 96%;
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 215 20% 16%;
+    --input: 215 20% 16%;
+    --ring: 217 91% 60%;
+    --radius: 0.75rem;
+
+    /* ── Glassmorphism tokens (dark) ── */
+    --glass-bg: 224 24% 10% / 0.72;
+    --glass-border: 215 20% 20% / 0.5;
+    --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.30), 0 1px 2px rgba(0, 0, 0, 0.20);
+    --glass-shadow-hover: 0 16px 48px rgba(0, 0, 0, 0.40), 0 4px 16px rgba(0, 0, 0, 0.25);
+    --glass-blur: 16px;
+    --glass-saturate: 1.6;
+
+    /* ── Background mesh gradient (dark) ── */
+    --bg-mesh-1: 225 50% 10%;
+    --bg-mesh-2: 260 50% 8%;
+    --bg-mesh-3: 200 50% 9%;
+
+    /* ── Sidebar ── */
+    --sidebar-background: 224 24% 6%;
+    --sidebar-foreground: 210 20% 96%;
+    --sidebar-primary: 217 91% 60%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 215 20% 14%;
+    --sidebar-accent-foreground: 210 20% 96%;
+    --sidebar-border: 215 20% 16%;
+    --sidebar-ring: 217 91% 60%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    /* Mesh gradient background */
+    background-image:
+      radial-gradient(ellipse 80% 60% at 20% 10%, hsl(var(--bg-mesh-1)) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 50% at 80% 30%, hsl(var(--bg-mesh-2)) 0%, transparent 55%),
+      radial-gradient(ellipse 70% 50% at 50% 90%, hsl(var(--bg-mesh-3)) 0%, transparent 60%);
+    background-attachment: fixed;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* ═══════════════════════════════════════════
+   GLASSMORPHISM COMPONENT CLASSES
+   ═══════════════════════════════════════════ */
+
+@layer components {
+  /* ── Glass card base ── */
+  .glass {
+    background: hsl(var(--glass-bg));
+    border: 1px solid hsl(var(--glass-border));
+    box-shadow: var(--glass-shadow);
+  }
+
+  /* ── Glass card with hover animation ── */
+  .glass-card {
+    @apply glass;
+    border-radius: var(--radius);
+    transition:
+      transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+      backdrop-filter 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .glass-card:hover {
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: var(--glass-shadow-hover);
+    border-color: hsl(var(--primary) / 0.25);
+  }
+
+  /* ── Glass nav ── */
+  .glass-nav {
+    background: hsl(var(--glass-bg));
+    backdrop-filter: blur(8px) saturate(1.3);
+    -webkit-backdrop-filter: blur(8px) saturate(1.3);
+    border-bottom: 1px solid hsl(var(--glass-border));
+  }
+
+  /* ── Glass badge ── */
+  .glass-badge {
+    background: hsl(var(--glass-bg));
+    backdrop-filter: blur(8px) saturate(1.2);
+    -webkit-backdrop-filter: blur(8px) saturate(1.2);
+    border: 1px solid hsl(var(--glass-border));
+  }
+
+  /* ── Featured card (larger glass effect) ── */
+  .glass-card-featured {
+    @apply glass-card;
+  }
+
+  .glass-card-featured:hover {
+    transform: translateY(-3px) scale(1.015);
+  }
+}
+
+/* ═══════════════════════════════════════════
+   ANIMATION KEYFRAMES
+   ═══════════════════════════════════════════ */
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes slide-in-left {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* ── Animation utility classes ── */
+@layer utilities {
+  .animate-fade-in-up {
+    animation: fade-in-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .animate-fade-in {
+    animation: fade-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .animate-scale-in {
+    animation: scale-in 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .animate-slide-in-left {
+    animation: slide-in-left 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  /* Staggered delays for list items */
+  .stagger-1 { animation-delay: 50ms; }
+  .stagger-2 { animation-delay: 100ms; }
+  .stagger-3 { animation-delay: 150ms; }
+  .stagger-4 { animation-delay: 200ms; }
+  .stagger-5 { animation-delay: 250ms; }
+  .stagger-6 { animation-delay: 300ms; }
+  .stagger-7 { animation-delay: 350ms; }
+  .stagger-8 { animation-delay: 400ms; }
+}
+
+/* ═══════════════════════════════════════════
+   CODE HIGHLIGHT (dark mode)
+   ═══════════════════════════════════════════ */
+pre code.hljs {
+  color: #000000;
+  background: transparent !important;
+}
+
+.dark pre code.hljs {
+  color: #e2e8f0;
+  background: transparent !important;
+}
+
+/* ═══════════════════════════════════════════
+   MARKDOWN PROSE SCROLLBAR
+   ═══════════════════════════════════════════ */
+.prose pre {
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: hsl(var(--border)) transparent;
+}
+
+.prose pre::-webkit-scrollbar {
+  height: 6px;
+}
+
+.prose pre::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.prose pre::-webkit-scrollbar-thumb {
+  background-color: hsl(var(--border));
+  border-radius: 3px;
+}
+
+/* ═══════════════════════════════════════════
+   THEME TRANSITION (refined)
+   ═══════════════════════════════════════════ */
+*,
+*::before,
+*::after {
+  transition-property: background-color, border-color, color, box-shadow;
+  transition-duration: 200ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Disable transition for media & interactive overrides */
+svg,
+img,
+video,
+[data-no-transition],
+.glass-card,
+.glass-nav {
+  transition-property: background-color, border-color, box-shadow, transform, backdrop-filter;
+  transition-duration: 400ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ═══════════════════════════════════════════
+   SELECTION
+   ═══════════════════════════════════════════ */
+::selection {
+  background-color: hsl(var(--primary) / 0.2);
+  color: hsl(var(--foreground));
+}
+
+/* ═══════════════════════════════════════════
+   SCROLLBAR
+   ═══════════════════════════════════════════ */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: hsl(var(--border));
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: hsl(var(--muted-foreground) / 0.3);
+}
+
+/* ═══════════════════════════════════════════
+   LOADING SKELETON SHIMMER
+   ═══════════════════════════════════════════ */
+.skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    hsl(var(--muted)) 25%,
+    hsl(var(--border)) 50%,
+    hsl(var(--muted)) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.8s ease-in-out infinite;
+}

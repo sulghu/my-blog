@@ -1,0 +1,255 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 240 10% 3.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 3.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 3.9%;
+    --primary: 221 83% 53%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 240 4.8% 95.9%;
+    --secondary-foreground: 240 5.9% 10%;
+    --muted: 240 4.8% 95.9%;
+    --muted-foreground: 240 3.8% 46.1%;
+    --accent: 240 4.8% 95.9%;
+    --accent-foreground: 240 5.9% 10%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 5.9% 90%;
+    --input: 240 5.9% 90%;
+    --ring: 221 83% 53%;
+    --radius: 0.625rem;
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 221 83% 53%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 221 83% 53%;
+  }
+
+  .dark {
+    --background: 240 10% 3.9%;
+    --foreground: 0 0% 98%;
+    --card: 240 10% 3.9%;
+    --card-foreground: 0 0% 98%;
+    --popover: 240 10% 3.9%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 217 91% 60%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 240 3.7% 15.9%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 240 3.7% 15.9%;
+    --muted-foreground: 240 5% 64.9%;
+    --accent: 240 3.7% 15.9%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 3.7% 15.9%;
+    --input: 240 3.7% 15.9%;
+    --ring: 217 91% 60%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 217 91% 60%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217 91% 60%;
+  }
+
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+}
+
+*,
+*::before,
+*::after {
+  transition-property: background-color, border-color;
+  transition-duration: 150ms;
+  transition-timing-function: ease;
+}
+
+svg, img, [data-no-transition] {
+  transition: none !important;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background-color: hsl(var(--border));
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: hsl(var(--muted-foreground) / 0.3);
+}
+
+/* ========== MDEditor 美化 ========== */
+.md-editor-wrapper {
+  border: 1px solid hsl(var(--border) / 0.6);
+  border-radius: 0.5rem;
+  overflow: hidden;
+  transition: box-shadow 0.2s;
+}
+.md-editor-wrapper:focus-within {
+  box-shadow: 0 0 0 2px hsl(var(--primary) / 0.15);
+  border-color: hsl(var(--primary) / 0.4);
+}
+
+.w-md-editor {
+  --md-editor-font-family: "JetBrains Mono", "Fira Code", ui-monospace, monospace;
+  border: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+
+.w-md-editor-toolbar {
+  background: hsl(var(--muted) / 0.5) !important;
+  border-bottom: 1px solid hsl(var(--border) / 0.5) !important;
+  min-height: 38px;
+}
+
+.w-md-editor-toolbar li > button {
+  color: hsl(var(--muted-foreground)) !important;
+  border-radius: 4px;
+  transition: all 0.15s;
+}
+.w-md-editor-toolbar li > button:hover {
+  color: hsl(var(--foreground)) !important;
+  background: hsl(var(--accent)) !important;
+}
+
+.w-md-editor-content {
+  height: calc(100% - 38px) !important;
+}
+
+.w-md-editor-text-pre,
+.w-md-editor-text-input,
+.w-md-editor-text {
+  font-size: 14px !important;
+  line-height: 1.7 !important;
+  font-family: var(--md-editor-font-family) !important;
+}
+
+.w-md-editor-preview {
+  padding: 20px !important;
+  box-shadow: none !important;
+}
+
+.w-md-editor-text-pre > code,
+.w-md-editor-text-input {
+  color: hsl(var(--foreground)) !important;
+}
+
+/* Markdown 预览区排版优化 */
+.wmde-markdown {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+  font-size: 15px !important;
+  line-height: 1.75 !important;
+  color: hsl(var(--foreground)) !important;
+  background: transparent !important;
+}
+.wmde-markdown h1 { font-size: 1.75em; font-weight: 700; margin: 1.2em 0 0.6em; padding-bottom: 0.3em; border-bottom: 1px solid hsl(var(--border)); }
+.wmde-markdown h2 { font-size: 1.45em; font-weight: 600; margin: 1em 0 0.5em; padding-bottom: 0.25em; border-bottom: 1px solid hsl(var(--border) / 0.6); }
+.wmde-markdown h3 { font-size: 1.2em; font-weight: 600; margin: 0.8em 0 0.4em; }
+.wmde-markdown p { margin: 0.6em 0; }
+.wmde-markdown code {
+  background: hsl(var(--muted));
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 0.875em;
+  color: hsl(221 83% 53%);
+}
+.wmde-markdown pre {
+  background: hsl(240 10% 8%) !important;
+  border-radius: 8px;
+  padding: 16px !important;
+  margin: 1em 0;
+}
+.wmde-markdown pre code {
+  background: transparent;
+  color: hsl(240 5% 85%);
+  padding: 0;
+}
+.wmde-markdown blockquote {
+  border-left: 3px solid hsl(var(--primary));
+  padding: 4px 16px;
+  margin: 0.8em 0;
+  color: hsl(var(--muted-foreground));
+  background: hsl(var(--muted) / 0.5);
+  border-radius: 0 6px 6px 0;
+}
+.wmde-markdown a { color: hsl(var(--primary)); text-decoration: none; }
+.wmde-markdown a:hover { text-decoration: underline; }
+.wmde-markdown img { border-radius: 8px; max-width: 100%; margin: 1em auto; display: block; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+.wmde-markdown ul { padding-left: 1.5em; }
+.wmde-markdown ol { padding-left: 1.5em; }
+.wmde-markdown li { margin: 0.3em 0; }
+.wmde-markdown hr { border-color: hsl(var(--border)); margin: 1.5em 0; }
+.wmde-markdown table { border-collapse: collapse; margin: 1em 0; width: 100%; }
+.wmde-markdown th, .wmde-markdown td { border: 1px solid hsl(var(--border)); padding: 8px 12px; }
+.wmde-markdown th { background: hsl(var(--muted)); font-weight: 600; }
+
+/* 编辑器面板分割线 */
+.w-md-editor .w-md-editor-split {
+  border-color: hsl(var(--border) / 0.5) !important;
+}
+
+/* MDEditor 全屏模式 */
+.w-md-editor-fullscreen {
+  z-index: 50 !important;
+}
+.w-md-editor-fullscreen,
+.w-md-editor-fullscreen .w-md-editor-toolbar,
+.w-md-editor-fullscreen .w-md-editor-content {
+  background: hsl(var(--background)) !important;
+}
+.w-md-editor-fullscreen .w-md-editor-toolbar {
+  border-bottom-color: hsl(var(--border) / 0.5) !important;
+}
+.w-md-editor-fullscreen .w-md-editor-text-pre > code,
+.w-md-editor-fullscreen .w-md-editor-text-input {
+  color: hsl(var(--foreground)) !important;
+}
+.w-md-editor-fullscreen .wmde-markdown {
+  background: transparent !important;
+}
+
+/* ========== Page Transition Animations ========== */
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-fade-in {
+  animation: fade-in 0.3s ease-out both;
+}
