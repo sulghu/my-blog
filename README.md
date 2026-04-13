@@ -69,8 +69,7 @@ blog/
 ### 1. 数据库初始化
 
 ```bash
-mysql -u root -p < server/src/main/resources/db/schema.sql
-mysql -u root -p < server/src/main/resources/db/seed.sql
+mysql -u root -p < server/src/main/resources/db/blog_db.sql
 ```
 
 ### 2. 配置后端
